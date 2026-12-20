@@ -1,8 +1,16 @@
 
 const menu=document.querySelector('.menu'), nav=document.querySelector('.navlinks'); if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));}
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');document.querySelectorAll('.project').forEach(p=>p.classList.toggle('hidden',b.dataset.filter!=='all'&&!p.dataset.category.split(' ').includes(b.dataset.filter)));}));
-const dialog=document.querySelector('#project-dialog');if(dialog){document.querySelectorAll('.project').forEach(b=>b.addEventListener('click',()=>{dialog.querySelector('img').src=b.querySelector('img').src;dialog.querySelector('img').alt=b.querySelector('img').alt;dialog.querySelector('h3').textContent=b.dataset.title;dialog.querySelector('p').textContent=b.dataset.description;dialog.querySelector('.subtle').textContent=b.dataset.source==='uploaded'?'Portfolio artwork supplied for display.':'Original fictional portfolio concept.';dialog.showModal()}));dialog.querySelector('.modal-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});}
-document.querySelectorAll('.form').forEach(form=>{form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));const note=form.querySelector('.form-note');try{const saved=JSON.parse(localStorage.getItem('designOrbitInquiries')||'[]');saved.push({...data,date:new Date().toISOString()});localStorage.setItem('designOrbitInquiries',JSON.stringify(saved));note.textContent='Your inquiry has been saved on this device. This demo does not send emails.';form.reset()}catch(err){note.textContent='The inquiry could not be saved. Please copy your details before leaving this page.'}})});
+const searchBox=document.querySelector('.work-search input');
+function filterProjects(){
+ const category=document.querySelector('.filter.active')?.dataset.filter||'all';
+ const query=(searchBox?.value||'').trim().toLowerCase();
+ document.querySelectorAll('.project').forEach(p=>{const matchesCategory=category==='all'||p.dataset.category.split(' ').includes(category);const text=[p.dataset.title,p.dataset.description,p.dataset.category,p.textContent].join(' ').toLowerCase();p.classList.toggle('hidden',!matchesCategory||!text.includes(query));});
+ const count=document.querySelectorAll('.project:not(.hidden)').length;const counter=document.querySelector('.work-count');const empty=document.querySelector('.work-empty');if(counter)counter.textContent=`Showing ${count} ${count===1?'project':'projects'}`;if(empty)empty.classList.toggle('hidden',count!==0);
+}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');filterProjects()}));
+if(searchBox)searchBox.addEventListener('input',()=>{filterProjects();document.querySelectorAll('.project:not(.hidden)').forEach(p=>p.classList.add('in-view'))});
+const dialog=document.querySelector('#project-dialog');if(dialog){document.querySelectorAll('.project').forEach(b=>b.addEventListener('click',()=>{dialog.querySelector('img').src=b.querySelector('img').src;dialog.querySelector('img').alt=b.querySelector('img').alt;dialog.querySelector('h3').textContent=b.dataset.title;dialog.querySelector('p').textContent=b.dataset.description;dialog.querySelector('.subtle').textContent=b.dataset.source==='uploaded'?'Portfolio artwork supplied for display.':'Original fictional portfolio concept.';dialog.dataset.opener=String(Array.from(document.querySelectorAll('.project')).indexOf(b));dialog.showModal();dialog.querySelector('.modal-close').focus()}));dialog.querySelector('.modal-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});}
+document.querySelectorAll('.form').forEach(form=>{form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(Array.from(new FormData(form),([key,value])=>[key,String(value).trim()]));const note=form.querySelector('.form-note');if(!data.name||data.message.length<10){note.textContent='Please enter your name and a brief of at least 10 non-padding characters.';return}try{const saved=JSON.parse(localStorage.getItem('designOrbitInquiries')||'[]');saved.push({...data,date:new Date().toISOString()});localStorage.setItem('designOrbitInquiries',JSON.stringify(saved));note.textContent='Your inquiry has been saved on this device. This demo does not send emails.';form.reset()}catch(err){note.textContent='The inquiry could not be saved. Please copy your details before leaving this page.'}})});
 
 // Progressive enhancement: all content stays accessible without JavaScript.
 (()=>{
@@ -22,3 +30,27 @@ if(menu && nav){
   document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
   matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
 }
+
+if(dialog)dialog.addEventListener('close',()=>{const opener=document.querySelectorAll('.project')[Number(dialog.dataset.opener)];if(opener&&!opener.classList.contains('hidden'))opener.focus({preventScroll:true})});
+
+// Browse the currently visible projects without closing the preview.
+if(dialog){
+ let currentProject=null;
+ const cards=()=>Array.from(document.querySelectorAll('.project:not(.hidden)'));
+ const updateNav=()=>{const list=cards(),i=list.indexOf(currentProject);dialog.querySelector('[data-project-direction="-1"]').disabled=i<=0;dialog.querySelector('[data-project-direction="1"]').disabled=i<0||i>=list.length-1};
+ document.querySelectorAll('.project').forEach(card=>card.addEventListener('click',()=>{currentProject=card;updateNav()}));
+ const move=direction=>{const list=cards(),next=list[list.indexOf(currentProject)+direction];if(!next)return;currentProject=next;dialog.querySelector('img').src=next.querySelector('img').src;dialog.querySelector('img').alt=next.querySelector('img').alt;dialog.querySelector('h3').textContent=next.dataset.title;dialog.querySelector('.modal-content > p').textContent=next.dataset.description;updateNav()};
+ dialog.querySelectorAll('[data-project-direction]').forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.projectDirection))));
+ dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+}
+
+// Show a return-to-top button only after scrolling.
+const backTop=document.createElement('button');backTop.type='button';backTop.className='back-top hidden';backTop.textContent='↑';backTop.setAttribute('aria-label','Back to top');document.body.append(backTop);
+const toggleTop=()=>backTop.classList.toggle('hidden',scrollY<500);addEventListener('scroll',toggleTop,{passive:true});toggleTop();backTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.querySelector('.nav .logo')?.focus({preventScroll:true})});
+
+// Carry a selected pricing service to the contact form.
+const requestedService=new URLSearchParams(location.search).get('service');
+if(requestedService){document.querySelectorAll('.form select[name="service"]').forEach(select=>{if(Array.from(select.options).some(option=>option.value===requestedService))select.value=requestedService})}
+
+// Show the current brief length and reset the counter after submission.
+document.querySelectorAll('.form textarea[name="message"]').forEach(field=>{const count=field.parentElement.querySelector('.message-count');if(!count)return;const update=()=>count.textContent=`${field.value.length} / ${field.maxLength} characters`;field.addEventListener('input',update);field.form.addEventListener('reset',()=>requestAnimationFrame(update));update()});
