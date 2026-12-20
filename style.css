@@ -27,23 +27,3 @@ html{scroll-padding-top:100px}
 @media(max-width:700px){html{scroll-padding-top:83px}}
 
 .work-grid .project img{width:100%;height:auto;aspect-ratio:4/5}.modal img{width:100%;height:auto}
-
-/* Extra-small phone layout. */
-@media(max-width:380px){.wrap{width:calc(100% - 24px)}.logo{font-size:1.28rem}.logo svg{width:27px;height:27px}.hero h1{font-size:clamp(2.7rem,12vw,3.6rem)}.hero .wrap{padding-top:34px}.process{grid-template-columns:1fr}.step,.step:nth-child(2),.step:nth-child(3){border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.filter{padding:8px 12px}.contact-band{padding:22px 14px}}
-
-.work-search{display:block;font-size:.85rem;color:var(--muted);max-width:440px;margin-bottom:22px}.work-search input{display:block;width:100%;padding:11px 14px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;margin-top:6px}
-
-.work-count{font-size:.8rem;color:var(--muted);margin:-5px 0 16px}.work-empty{padding:24px;border:1px dashed var(--line);border-radius:10px;margin-bottom:20px}
-
-.modal-nav{display:flex;justify-content:space-between;gap:8px;margin-bottom:20px}.modal-nav .btn{padding:8px 12px}.modal-nav .btn:disabled{opacity:.4;cursor:not-allowed}
-
-.back-top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border:1px solid #ffb151;background:#171716;color:#ffb151;border-radius:50%;z-index:15;font-size:1.4rem;box-shadow:0 6px 18px #0005}.back-top:hover{background:var(--orange);color:#171716}
-
-.package-label{align-self:flex-start;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#171716;background:var(--orange);border-radius:99px;padding:5px 10px}
-
-.message-count{font-size:.72rem;font-weight:400;text-align:right;color:#4c2c0e}
-
-.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;color:var(--text)}.faq summary::marker{color:var(--orange)}.faq details p{padding:12px 0 0;max-width:720px}.faq details[open] summary{color:var(--orange)}
-
-/* Printer-friendly layout for portfolio and services. */
-@media print{*{animation:none!important;transition:none!important;box-shadow:none!important}.reveal-ready{opacity:1!important;translate:none!important}body{background:#fff;color:#111;font-size:11pt}header,footer,.ticker,.filters,.work-search,.back-top,.scroll-progress,.contact-band,.hero .art,.hero-label,.btn,.modal,.work-count,.work-empty{display:none!important}.wrap{width:100%}.hero,.page-title,.statement,.service-card,.price,.step,.project,.project img{background:#fff!important;color:#111!important}.hero{min-height:auto}.hero .wrap{padding:24px 0}.hero:after{display:none}.section{padding:22px 0}p,.accent,.eyebrow,.project-info p,.service-card h3,.service-card p,.price strong{color:#222!important}.work-grid{grid-template-columns:repeat(2,1fr);gap:12px}.project,.price,.step,.service-card{break-inside:avoid}.project img{max-height:300px;object-fit:contain}.process{display:block}}
