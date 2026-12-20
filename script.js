@@ -14,3 +14,62 @@ document.querySelectorAll('.form').forEach(form=>{form.addEventListener('submit'
  document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{if(reduced.matches)return;document.querySelectorAll('.project:not(.hidden)').forEach((project,i)=>{project.classList.add('in-view');project.classList.remove('filter-enter');void project.offsetWidth;project.style.animationDelay=`${i%3*55}ms`;project.classList.add('filter-enter')})}));
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.service-card,.price').forEach(card=>card.addEventListener('pointermove',e=>{const box=card.getBoundingClientRect();card.style.setProperty('--mx',`${e.clientX-box.left}px`);card.style.setProperty('--my',`${e.clientY-box.top}px`)}))}
 })();
+
+/* Working project search */
+
+(() => {
+    const search = document.querySelector(".work-search input");
+    const projects = document.querySelectorAll(".work-grid .project");
+    const filters = document.querySelectorAll(".filter");
+    const count = document.querySelector(".work-count");
+    const empty = document.querySelector(".work-empty");
+
+    if (!search) return;
+
+    function searchProjects() {
+        const query = search.value.toLowerCase().trim();
+        const category =
+            document.querySelector(".filter.active")?.dataset.filter || "all";
+
+        let visible = 0;
+
+        projects.forEach(project => {
+            const text = (
+                project.textContent + " " +
+                project.dataset.description + " " +
+                project.dataset.category
+            ).toLowerCase();
+
+            const matchesSearch = text.includes(query);
+            const matchesCategory =
+                category === "all" ||
+                project.dataset.category.split(" ").includes(category);
+
+            const show = matchesSearch && matchesCategory;
+
+            project.classList.toggle("hidden", !show);
+
+            if (show) {
+                project.classList.add("in-view");
+                visible++;
+            }
+        });
+
+        if (count) {
+            count.textContent = `Showing ${visible} projects`;
+        }
+
+        if (empty) {
+            empty.classList.toggle("hidden", visible !== 0);
+        }
+    }
+
+    search.addEventListener("input", searchProjects);
+
+    filters.forEach(filter => {
+        filter.addEventListener("click", searchProjects);
+    });
+
+    searchProjects();
+})();
+
