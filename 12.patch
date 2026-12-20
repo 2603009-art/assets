@@ -1,0 +1,22 @@
+diff --git a/assets/script.js b/assets/script.js
+index cb396cf..9f414e1 100644
+--- a/assets/script.js
++++ b/assets/script.js
+@@ -43,3 +43,7 @@ if(dialog){
+  dialog.querySelectorAll('[data-project-direction]').forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.projectDirection))));
+  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+ }
++
++// Show a return-to-top button only after scrolling.
++const backTop=document.createElement('button');backTop.type='button';backTop.className='back-top hidden';backTop.textContent='↑';backTop.setAttribute('aria-label','Back to top');document.body.append(backTop);
++const toggleTop=()=>backTop.classList.toggle('hidden',scrollY<500);addEventListener('scroll',toggleTop,{passive:true});toggleTop();backTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.querySelector('.nav .logo')?.focus({preventScroll:true})});
+diff --git a/assets/style.css b/assets/style.css
+index ac15765..38c4c39 100644
+--- a/assets/style.css
++++ b/assets/style.css
+@@ -36,3 +36,5 @@ html{scroll-padding-top:100px}
+ .work-count{font-size:.8rem;color:var(--muted);margin:-5px 0 16px}.work-empty{padding:24px;border:1px dashed var(--line);border-radius:10px;margin-bottom:20px}
+ 
+ .modal-nav{display:flex;justify-content:space-between;gap:8px;margin-bottom:20px}.modal-nav .btn{padding:8px 12px}.modal-nav .btn:disabled{opacity:.4;cursor:not-allowed}
++
++.back-top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border:1px solid #ffb151;background:#171716;color:#ffb151;border-radius:50%;z-index:15;font-size:1.4rem;box-shadow:0 6px 18px #0005}.back-top:hover{background:var(--orange);color:#171716}

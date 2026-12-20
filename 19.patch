@@ -1,0 +1,11 @@
+diff --git a/assets/style.css b/assets/style.css
+index 151b6a0..24e1a00 100644
+--- a/assets/style.css
++++ b/assets/style.css
+@@ -44,3 +44,6 @@ html{scroll-padding-top:100px}
+ .message-count{font-size:.72rem;font-weight:400;text-align:right;color:#4c2c0e}
+ 
+ .faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;color:var(--text)}.faq summary::marker{color:var(--orange)}.faq details p{padding:12px 0 0;max-width:720px}.faq details[open] summary{color:var(--orange)}
++
++/* Printer-friendly layout for portfolio and services. */
++@media print{*{animation:none!important;transition:none!important;box-shadow:none!important}.reveal-ready{opacity:1!important;translate:none!important}body{background:#fff;color:#111;font-size:11pt}header,footer,.ticker,.filters,.work-search,.back-top,.scroll-progress,.contact-band,.hero .art,.hero-label,.btn,.modal,.work-count,.work-empty{display:none!important}.wrap{width:100%}.hero,.page-title,.statement,.service-card,.price,.step,.project,.project img{background:#fff!important;color:#111!important}.hero{min-height:auto}.hero .wrap{padding:24px 0}.hero:after{display:none}.section{padding:22px 0}p,.accent,.eyebrow,.project-info p,.service-card h3,.service-card p,.price strong{color:#222!important}.work-grid{grid-template-columns:repeat(2,1fr);gap:12px}.project,.price,.step,.service-card{break-inside:avoid}.project img{max-height:300px;object-fit:contain}.process{display:block}}

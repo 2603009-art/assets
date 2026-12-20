@@ -1,0 +1,28 @@
+diff --git a/README.txt b/README.txt
+index 6459e9c..e4dbe2d 100644
+--- a/README.txt
++++ b/README.txt
+@@ -1,6 +1,19 @@
+-DESIGN ORBIT
+-Open index.html in a browser. All 5 pages and images are local; no dependencies or internet required. The standalone preview is a separate HTML file. Pricing is sample content. Forms validate and save inquiries in browser localStorage only; they do not deliver messages. Replace concept copy, prices and assets as desired, and connect a real backend before launching.
++DESIGN ORBIT — Static branding studio website
+ 
+-Motion update: scroll reveal, animated hero, scrolling ticker with pause, interactive hover, portfolio transitions, scroll progress, and reduced-motion support.
++GETTING STARTED
++Open index.html in Chrome, Firefox or Edge. All five pages, nine supplied portfolio images, CSS and JavaScript are local. No build or installation is required.
+ 
+-Portfolio update: only the seven supplied WebP artworks appear on Home and Work; original sample concepts are removed. Click a project to view its complete artwork. Confirm permission to publish the supplied artwork before going live.
++PAGES
++Home, Work, Services, About, Contact. Work includes searchable category filters, result counts and full artwork previews with previous/next controls. Services includes sample pricing and FAQs.
++
++ACCESSIBILITY
++Keyboard navigation, visible focus, Escape menu dismissal, reduced-motion support and print styles are included.
++
++DEMO LIMITATIONS
++Prices are illustrative. The inquiry form validates input and stores submissions on the current browser/device only. It does not send email or contact a server. Connect a real backend before launching. Confirm permission to publish the supplied artwork before making the website public.
++
++CUSTOMIZATION
++Edit the HTML pages for content, assets/style.css for layout and colors, and assets/script.js for interactions. Keep image paths relative to the project folder.
++
++QUICK TESTS
++Open all five pages; check mobile navigation; filter and search projects; open and navigate previews; click a quote link; test form validation and a sample local submission; check print preview.
