@@ -1,0 +1,9 @@
+Step 06: perf: reserve space for portfolio images
+
+Change: Declare original image dimensions and asynchronous decoding while preserving the full-image card frames.
+Test: Reload the Work page; artwork should remain uncropped and cards stable.
+
+Copy the CONTENTS of files/ into your website repository, keeping the folder structure. Replace existing files if prompted. Do not copy STEP.txt.
+
+git add -- "assets/style.css" "index.html" "portfolio.html"
+git commit -m "perf: reserve space for portfolio images"
