@@ -20,10 +20,3 @@ html{scroll-padding-top:24px}.scroll-progress{position:fixed;top:0;left:0;height
 
 /* Portfolio image update: preserve full artwork in consistent frames. */
 .work-grid .project{align-self:start;min-width:0}.work-grid .project img{aspect-ratio:4/5;object-fit:contain;background:#212120;border:1px solid #393633}.project-info{align-items:flex-start;min-height:76px}.project-info .arrow{flex-shrink:0;margin-left:8px}.project-info .sample-label{display:block;color:#a7a29b;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;margin-top:5px}.modal img{max-height:76vh;object-fit:contain}.modal-close{position:sticky;top:12px;float:right;margin:12px 12px -50px 0;z-index:2}.modal-content .subtle{margin-top:12px}
-
-/* Keep navigation available while scrolling. */
-header{position:sticky;top:0;z-index:20;background:#171716f5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-html{scroll-padding-top:100px}
-@media(max-width:700px){html{scroll-padding-top:83px}}
-
-.work-grid .project img{width:100%;height:auto;aspect-ratio:4/5}.modal img{width:100%;height:auto}
