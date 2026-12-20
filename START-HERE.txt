@@ -1,0 +1,119 @@
+DESIGN ORBIT — 20 REAL WEBSITE CHANGES
+
+Use this pack with the last 9-project website. The baseline folder is an untouched copy of that version.
+If your Git repository already contains that version, keep using it; do not replace it with baseline.
+If starting fresh, copy baseline contents to your repository and make one initial commit separately. The 20 steps below are additional changes.
+
+METHOD A (recommended for beginners / VS Code):
+1. Open your website repository in VS Code. Keep this ZIP extracted outside the repository.
+2. Open changes/01/STEP.txt. Copy the CONTENTS of changes/01/files/ into your repo root, keeping assets/ paths. Replace existing files. Enable hidden files to copy .gitignore.
+3. Check the website and run the two Git commands listed in STEP.txt from your repo terminal.
+4. Repeat for steps 02 to 20, one commit at a time, in numerical order. Do not copy all folders at once.
+5. Run git log --oneline -20 to see the 20 new commits; optionally git push to your configured remote.
+
+METHOD B (optional Git Bash):
+Instead of copying files, apply one patch at a time from the repo root, e.g. git apply --check "../design-orbit-20-commits/patches/01.patch" then git apply "../design-orbit-20-commits/patches/01.patch". Adjust the path to where you extracted the pack. Then run the step Git add and commit commands. Do not use both methods for the same step.
+If a patch does not apply, your repo may differ from the baseline. Inspect the files and merge the change manually.
+
+20 STEPS:
+01. chore: add repository ignore rules
+    Ignore local editor files, OS clutter and logs.
+    Files: .gitignore
+    Test: Run git status after creating a test .log file; it should be ignored.
+
+02. feat: add custom orbit favicon
+    Add a branded browser tab icon on all five pages.
+    Files: about.html, assets/favicon.svg, contact.html, index.html, portfolio.html, services.html
+    Test: Refresh a browser tab and check the orange orbit icon.
+
+03. feat: add unique page descriptions
+    Improve page-specific search metadata without changing page content.
+    Files: about.html, contact.html, index.html, portfolio.html, services.html
+    Test: Inspect the meta description in each page source.
+
+04. feat: add sticky navigation
+    Keep the main navigation visible as visitors scroll.
+    Files: assets/style.css
+    Test: Scroll down on desktop and mobile; navigation stays at the top.
+
+05. fix: improve mobile menu accessibility
+    Close the mobile menu with Escape, outside clicks or desktop resizing.
+    Files: assets/script.js
+    Test: Open the mobile menu and press Escape; focus returns to the menu button.
+
+06. perf: reserve space for portfolio images
+    Declare original image dimensions and asynchronous decoding while preserving the full-image card frames.
+    Files: assets/style.css, index.html, portfolio.html
+    Test: Reload the Work page; artwork should remain uncropped and cards stable.
+
+07. fix: refine small-screen layout
+    Improve spacing, headline size and process cards for narrow screens.
+    Files: assets/style.css
+    Test: Use a 320px-wide browser viewport and check for horizontal overflow.
+
+08. feat: add portfolio search
+    Search project names and descriptions together with the existing category filters.
+    Files: assets/script.js, assets/style.css, index.html, portfolio.html
+    Test: Search coffee, then select Packaging; clear the search to restore results.
+
+09. feat: show portfolio result count
+    Display a live result count and a helpful no-results message.
+    Files: assets/script.js, assets/style.css, index.html, portfolio.html
+    Test: Search a nonsense word; verify 0 projects and the empty message.
+
+10. fix: restore focus after project preview
+    Focus the close button when a project opens and restore focus to the original card after closing.
+    Files: assets/script.js
+    Test: Open a card using Enter, press Escape, and check keyboard focus.
+
+11. feat: add project preview navigation
+    Browse previous and next visible artworks using buttons or arrow keys.
+    Files: assets/script.js, assets/style.css, index.html, portfolio.html
+    Test: Open a card and navigate; first and last projects disable their unavailable direction.
+
+12. feat: add back-to-top control
+    Add a floating return-to-top button for long pages.
+    Files: assets/script.js, assets/style.css
+    Test: Scroll past 500 pixels, click the arrow and verify the page returns to the top.
+
+13. feat: highlight featured branding package
+    Make the existing middle package visually distinct without inventing popularity claims.
+    Files: assets/style.css, index.html, services.html
+    Test: Check the orange Featured package label on Home and Services.
+
+14. feat: preselect service from pricing links
+    Pass the selected pricing category into the contact form.
+    Files: assets/script.js, index.html, services.html
+    Test: Click Get a quote on Essentials; Logo design should already be selected.
+
+15. feat: add inquiry message length limits
+    Require a message of 10 to 1000 characters in the demo form on each page.
+    Files: about.html, contact.html, index.html, portfolio.html, services.html
+    Test: Try submitting a message shorter than ten characters; browser validation should stop it.
+
+16. feat: add live inquiry character counter
+    Show the message length as visitors type.
+    Files: about.html, assets/script.js, assets/style.css, contact.html, index.html, portfolio.html, services.html
+    Test: Type a message, then submit a valid local inquiry; the counter resets to zero.
+
+17. fix: validate trimmed inquiry values
+    Prevent whitespace-only names and padded short briefs from being stored.
+    Files: assets/script.js
+    Test: Submit a name of spaces or a padded short brief; confirm a validation message appears.
+
+18. feat: add services FAQ section
+    Add expandable answers about deliverables, prices and the local-only contact form.
+    Files: assets/style.css, services.html
+    Test: Open Services, expand and collapse each question using keyboard or mouse.
+
+19. feat: add print-friendly page styling
+    Make portfolio and services pages readable when printing or saving from the browser.
+    Files: assets/style.css
+    Test: Open Print Preview and verify white backgrounds and readable text.
+
+20. docs: update setup and testing guide
+    Document the nine projects, new features, local form limitation and manual testing checklist.
+    Files: README.txt
+    Test: Read README.txt and follow the quick test checklist.
+
+Verification: all 20 patches apply in order to the supplied baseline; JavaScript syntax checked after each step; final local references and nine project images verified. No interactive cross-browser testing was performed. No commits have been made to your repository.
