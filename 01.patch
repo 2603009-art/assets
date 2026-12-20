@@ -1,0 +1,12 @@
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..0c6f9d9
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,6 @@
++# Local editor and operating system files
++.vscode/
++.idea/
++.DS_Store
++Thumbs.db
++*.log

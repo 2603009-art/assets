@@ -1,0 +1,16 @@
+diff --git a/assets/script.js b/assets/script.js
+index de8dfad..b1d7efb 100644
+--- a/assets/script.js
++++ b/assets/script.js
+@@ -14,3 +14,11 @@ document.querySelectorAll('.form').forEach(form=>{form.addEventListener('submit'
+  document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{if(reduced.matches)return;document.querySelectorAll('.project:not(.hidden)').forEach((project,i)=>{project.classList.add('in-view');project.classList.remove('filter-enter');void project.offsetWidth;project.style.animationDelay=`${i%3*55}ms`;project.classList.add('filter-enter')})}));
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.service-card,.price').forEach(card=>card.addEventListener('pointermove',e=>{const box=card.getBoundingClientRect();card.style.setProperty('--mx',`${e.clientX-box.left}px`);card.style.setProperty('--my',`${e.clientY-box.top}px`)}))}
+ })();
++
++// Close the mobile menu with Escape or an outside click.
++if(menu && nav){
++  const closeMenu=(restoreFocus=false)=>{if(!nav.classList.contains('open'))return;nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';if(restoreFocus)menu.focus()};
++  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});
++  document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
++  matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
++}

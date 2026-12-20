@@ -1,0 +1,19 @@
+diff --git a/assets/script.js b/assets/script.js
+index 76ca299..39f49a1 100644
+--- a/assets/script.js
++++ b/assets/script.js
+@@ -9,7 +9,7 @@ function filterProjects(){
+ }
+ document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');filterProjects()}));
+ if(searchBox)searchBox.addEventListener('input',()=>{filterProjects();document.querySelectorAll('.project:not(.hidden)').forEach(p=>p.classList.add('in-view'))});
+-const dialog=document.querySelector('#project-dialog');if(dialog){document.querySelectorAll('.project').forEach(b=>b.addEventListener('click',()=>{dialog.querySelector('img').src=b.querySelector('img').src;dialog.querySelector('img').alt=b.querySelector('img').alt;dialog.querySelector('h3').textContent=b.dataset.title;dialog.querySelector('p').textContent=b.dataset.description;dialog.querySelector('.subtle').textContent=b.dataset.source==='uploaded'?'Portfolio artwork supplied for display.':'Original fictional portfolio concept.';dialog.showModal()}));dialog.querySelector('.modal-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});}
++const dialog=document.querySelector('#project-dialog');if(dialog){document.querySelectorAll('.project').forEach(b=>b.addEventListener('click',()=>{dialog.querySelector('img').src=b.querySelector('img').src;dialog.querySelector('img').alt=b.querySelector('img').alt;dialog.querySelector('h3').textContent=b.dataset.title;dialog.querySelector('p').textContent=b.dataset.description;dialog.querySelector('.subtle').textContent=b.dataset.source==='uploaded'?'Portfolio artwork supplied for display.':'Original fictional portfolio concept.';dialog.dataset.opener=String(Array.from(document.querySelectorAll('.project')).indexOf(b));dialog.showModal();dialog.querySelector('.modal-close').focus()}));dialog.querySelector('.modal-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});}
+ document.querySelectorAll('.form').forEach(form=>{form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));const note=form.querySelector('.form-note');try{const saved=JSON.parse(localStorage.getItem('designOrbitInquiries')||'[]');saved.push({...data,date:new Date().toISOString()});localStorage.setItem('designOrbitInquiries',JSON.stringify(saved));note.textContent='Your inquiry has been saved on this device. This demo does not send emails.';form.reset()}catch(err){note.textContent='The inquiry could not be saved. Please copy your details before leaving this page.'}})});
+ 
+ // Progressive enhancement: all content stays accessible without JavaScript.
+@@ -30,3 +30,5 @@ if(menu && nav){
+   document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
+   matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
+ }
++
++if(dialog)dialog.addEventListener('close',()=>{const opener=document.querySelectorAll('.project')[Number(dialog.dataset.opener)];if(opener&&!opener.classList.contains('hidden'))opener.focus({preventScroll:true})});
